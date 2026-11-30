@@ -52,6 +52,9 @@ function runGame() {
   function beginNight() {
     resetPuzzle(state, seed);
     accumulator = 0;
+    // Re-warm the audio: the browser may have suspended the context during the long,
+    // quiet breathing cue, and a fresh night should sound as soft as the first.
+    audio.ensure();
     announce('A fresh night. Turn the rings until each gold crescent meets the marker.');
   }
 

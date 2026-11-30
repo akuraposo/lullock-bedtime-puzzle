@@ -140,11 +140,9 @@ export function stepPuzzle(state, keyTurn) {
 
   if (state.phase === PHASE_PLAY) {
     if (keyTurn !== 0) turnRing(state, state.selected, keyTurn * KEY_TURN_SPEED * STEP);
-    let allSettled = true;
     for (let index = 0; index < state.rings.length; index += 1) {
       const ring = state.rings[index];
       if (ring.settled) continue;
-      allSettled = false;
       if (ring.settling > 0) {
         ring.settling -= STEP;
         const done = 1 - Math.max(ring.settling, 0) / SNAP_SECONDS;
@@ -157,7 +155,8 @@ export function stepPuzzle(state, keyTurn) {
       if (Math.abs(diff) < SNAP_WINDOW && Math.abs(ring.velocity) < 1.2) beginSettle(ring);
       ring.velocity *= 0.9;
     }
-    if (allSettled && state.rings.every((ring) => ring.settled)) {
+    // The night exhales on the very step the last ring settles, not a step later.
+    if (state.rings.every((ring) => ring.settled)) {
       state.phase = PHASE_BREATH;
       state.breathTime = 0;
       state.breathIndex = 0;

@@ -2,6 +2,7 @@
 // single low bell each time a ring settles. Nothing plays until the player first touches the
 // page (the browser's autoplay rule), and M or the corner button silences it.
 
+import { DRONE } from './config.js';
 export function createAudio() {
   let context = null;
   let droneGain = null;
@@ -22,7 +23,7 @@ export function createAudio() {
 
       const filter = context.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.value = 420;
+      filter.frequency.value = DRONE.filterHz;
       filter.connect(master);
 
       droneGain = context.createGain();
@@ -41,7 +42,9 @@ export function createAudio() {
         voice.start();
       }
       // A slow swell so the drone never starts with a click.
-      droneGain.gain.linearRampToValueAtTime(0.14, context.currentTime + 2.5);
+      droneGain.gain.linearRampToValueAtTime(DRONE.level, context.currentTime + 2.5);
+      // The context can start suspended even after a gesture; wake it explicitly.
+      if (context.state === 'suspended') void context.resume();
       started = true;
       return true;
     } catch {
@@ -53,7 +56,7 @@ export function createAudio() {
    *  thins to a whisper as the scene darkens. */
   function setCalm(progress) {
     if (!started || !droneGain) return;
-    const target = 0.14 * (1 - 0.72 * progress);
+    const target = DRONE.level * (1 - DRONE.fade * progress);
     droneGain.gain.setTargetAtTime(target, context.currentTime, 1.2);
   }
 

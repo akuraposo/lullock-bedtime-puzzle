@@ -1,6 +1,7 @@
 // A tiny seeded random generator (mulberry32) so a screenshot seed always stages the same
 // night: the same stars, the same starting angles for the rings.
 
+import { MIN_START_GAP } from './config.js';
 export function createRandom(seed) {
   let state = seed >>> 0;
   return function random() {
@@ -18,7 +19,7 @@ export function randomStartAngle(random, target) {
     const angle = random() * Math.PI * 2;
     let diff = Math.abs(angle - target) % (Math.PI * 2);
     if (diff > Math.PI) diff = Math.PI * 2 - diff;
-    if (diff > 0.9) return angle;
+    if (diff > MIN_START_GAP) return angle;
   }
   return target + Math.PI;
 }

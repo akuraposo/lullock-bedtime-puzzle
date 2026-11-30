@@ -8,11 +8,13 @@ import { PHASE_BREATH, PHASE_PLAY, stepPuzzle, wrapAngle } from './puzzle.js';
 
 const START_SECONDS = 2;
 const PLAY_SECONDS = 2;
+/** Steps a scripted turn may take to walk a ring home before it is placed exactly. */
+const SETTLE_STEPS = 120;
 
 /** Turn a ring straight to its target over a few steps, the way a player would. */
 function settleRing(state, index) {
   const ring = state.rings[index];
-  for (let step = 0; step < 120; step += 1) {
+  for (let step = 0; step < SETTLE_STEPS; step += 1) {
     const diff = wrapAngle(ring.target - ring.angle);
     if (Math.abs(diff) < 0.02) break;
     ring.angle = wrapAngle(ring.angle + diff * 0.2);

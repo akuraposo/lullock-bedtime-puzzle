@@ -55,7 +55,8 @@ no libraries, no downloaded assets, no network requests.
 
 ## Screenshots
 
-Deterministic scenes, staged with `?shot=…&seed=7`:
+Deterministic scenes, staged with `?shot=…&seed=7` (the seed fixes the stars and
+the rings' starting angles, so the same URL always stages the same frame):
 
 | scene | what it shows |
 | --- | --- |

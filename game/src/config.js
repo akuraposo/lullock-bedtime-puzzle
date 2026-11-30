@@ -29,6 +29,13 @@ export const DRAG_FOLLOW = 0.22;
 export const BRIGHT_START = 1;
 export const BRIGHT_END = 0.36;
 
+/** The drone's starting level, how much of it fades away by the end, and its low-pass. */
+export const DRONE = { level: 0.14, fade: 0.72, filterHz: 420 };
+
+/** How far (radians) a ring's starting angle must sit from its target, so the puzzle
+ *  always starts unsolved. */
+export const MIN_START_GAP = 0.9;
+
 /** One breath: in, hold, out, hold, in seconds. Three breaths close the session. */
 export const BREATH = { inhale: 4, holdIn: 1, exhale: 4, holdOut: 1, count: 3 };
 

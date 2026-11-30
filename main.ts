@@ -110,6 +110,9 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 
 try {
   writeFileSync(join(outDir, 'dossier.json'), buildDossier(outDir, caps));
+  // The dossier itself has a cap of its own: refuse loudly rather than hand in an oversize one.
+  const dossierBytes = statSync(join(outDir, 'dossier.json')).size;
+  if (dossierBytes > 1572864) fail(`dossier.json is ${dossierBytes.toLocaleString('en-US')} bytes (max 1,572,864)`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one this entry breaks, then its words.
